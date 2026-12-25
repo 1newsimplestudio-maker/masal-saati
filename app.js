@@ -1,6 +1,7 @@
 (function () {
   const STORAGE_THEME = 'masal_theme';
   const STORAGE_FONT = 'masal_font_step';
+  const STORAGE_IOS_HINT = 'masal_ios_hint_dismissed';
 
   const THEMES = ['cream', 'sepia', 'night'];
   const THEME_LABELS = {
@@ -46,10 +47,16 @@
     </svg>`
   };
 
+  let stories = typeof STORIES !== 'undefined' && Array.isArray(STORIES) ? STORIES : [];
   let currentTheme = loadTheme();
   let fontStep = loadFontStep();
   let activeStoryId = null;
   let wakeLock = null;
+  let deferredInstallPrompt = null;
+  let swRegistration = null;
+  let lastSyncAt = 0;
+  let syncInFlight = false;
+  let toastTimer = null;
 
   const homeView = document.getElementById('homeView');
   const readerView = document.getElementById('readerView');
@@ -64,6 +71,10 @@
   const readingProgressBar = document.getElementById('readingProgressBar');
   const themeColorMeta = document.getElementById('themeColorMeta');
   const themeButtons = document.querySelectorAll('[data-set-theme]');
+  const installAppBtn = document.getElementById('installAppBtn');
+  const iosInstallHint = document.getElementById('iosInstallHint');
+  const dismissIosHintBtn = document.getElementById('dismissIosHintBtn');
+  const statusToast = document.getElementById('statusToast');
 
   function loadTheme() {
     try {
@@ -118,6 +129,19 @@
     } catch (_) {}
   }
 
+  function showToast(message, options) {
+    if (!statusToast) return;
+    clearTimeout(toastTimer);
+    statusToast.textContent = message;
+    statusToast.hidden = false;
+    statusToast.onclick = options && options.onClick ? options.onClick : () => {
+      statusToast.hidden = true;
+    };
+    toastTimer = setTimeout(() => {
+      statusToast.hidden = true;
+    }, (options && options.duration) || 4000);
+  }
+
   function escapeHtml(text) {
     return text
       .replace(/&/g, '&amp;')
@@ -137,7 +161,7 @@
   }
 
   function renderStoryList() {
-    storyListEl.innerHTML = STORIES.map((story) => `
+    storyListEl.innerHTML = stories.map((story) => `
       <button type="button" class="story-card" data-story-id="${story.id}">
         <div class="story-card-icon">${ICONS[story.icon] || ICONS.moon}</div>
         <div class="story-card-body">
@@ -159,37 +183,10 @@
     });
   }
 
-  function renderStory(story) {
-    const tipHtml = story.tip
-      ? `<aside class="reading-tip">
-          <span class="reading-tip-label">Okuma Notu</span>
-          ${escapeHtml(story.tip)}
-        </aside>`
-      : '';
-
-    const paragraphsHtml = story.paragraphs
-      .map((lines) => `<p class="story-paragraph">${lines.map(renderLine).join('')}</p>`)
-      .join('');
-
-    storyArticleEl.innerHTML = `
-      <header class="story-header">
-        <div class="story-emblem">${ICONS[story.icon] || ICONS.moon}</div>
-        <span class="story-badge">${escapeHtml(story.category)}</span>
-        <h1 class="story-title">${escapeHtml(story.title)}</h1>
-      </header>
-      ${tipHtml}
-      <div class="story-body">
-        ${paragraphsHtml}
-      </div>
-      <div class="story-end-mark" aria-hidden="true">
-        <span class="story-end-dots">•••</span>
-        <span>Hikaye bitti</span>
-      </div>
-    `;
-
-    const idx = STORIES.findIndex((s) => s.id === story.id);
-    const prevStory = idx > 0 ? STORIES[idx - 1] : null;
-    const nextStory = idx < STORIES.length - 1 ? STORIES[idx + 1] : null;
+  function renderStoryFooterNav(storyId) {
+    const idx = stories.findIndex((s) => s.id === storyId);
+    const prevStory = idx > 0 ? stories[idx - 1] : null;
+    const nextStory = idx >= 0 && idx < stories.length - 1 ? stories[idx + 1] : null;
 
     let navHtml = '';
     if (prevStory) {
@@ -229,6 +226,37 @@
     }
   }
 
+  function renderStory(story) {
+    const tipHtml = story.tip
+      ? `<aside class="reading-tip">
+          <span class="reading-tip-label">Okuma Notu</span>
+          ${escapeHtml(story.tip)}
+        </aside>`
+      : '';
+
+    const paragraphsHtml = story.paragraphs
+      .map((lines) => `<p class="story-paragraph">${lines.map(renderLine).join('')}</p>`)
+      .join('');
+
+    storyArticleEl.innerHTML = `
+      <header class="story-header">
+        <div class="story-emblem">${ICONS[story.icon] || ICONS.moon}</div>
+        <span class="story-badge">${escapeHtml(story.category)}</span>
+        <h1 class="story-title">${escapeHtml(story.title)}</h1>
+      </header>
+      ${tipHtml}
+      <div class="story-body">
+        ${paragraphsHtml}
+      </div>
+      <div class="story-end-mark" aria-hidden="true">
+        <span class="story-end-dots">•••</span>
+        <span>Hikaye bitti</span>
+      </div>
+    `;
+
+    renderStoryFooterNav(story.id);
+  }
+
   async function requestWakeLock() {
     if (!('wakeLock' in navigator)) return;
     try {
@@ -245,7 +273,7 @@
   }
 
   function showStory(id) {
-    const story = STORIES.find((s) => s.id === id);
+    const story = stories.find((s) => s.id === id);
     if (!story) {
       showHome();
       return;
@@ -312,6 +340,139 @@
     readingProgressBar.style.width = `${pct}%`;
   }
 
+  // Live story synchronization (ensures installed PWA always gets newly uploaded stories)
+  function storiesSignature(list) {
+    return JSON.stringify(list.map((s) => [s.id, s.title, s.paragraphs ? s.paragraphs.length : 0]));
+  }
+
+  function parseStoriesScript(code) {
+    try {
+      const parsed = new Function(`${code}\nreturn typeof STORIES !== 'undefined' ? STORIES : null;`)();
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  async function syncStoriesFromNetwork(force) {
+    if (syncInFlight || !navigator.onLine) return;
+    const now = Date.now();
+    if (!force && now - lastSyncAt < 20000) return;
+
+    syncInFlight = true;
+    lastSyncAt = now;
+    try {
+      const resp = await fetch(`./stories.js?sync=${now}`, { cache: 'no-store' });
+      if (!resp.ok) return;
+      const code = await resp.text();
+      const freshStories = parseStoriesScript(code);
+      if (!freshStories) return;
+
+      if (storiesSignature(freshStories) !== storiesSignature(stories)) {
+        const oldIds = new Set(stories.map((s) => s.id));
+        const addedCount = freshStories.filter((s) => !oldIds.has(s.id)).length;
+        stories = freshStories;
+        renderStoryList();
+        if (activeStoryId) {
+          renderStoryFooterNav(activeStoryId);
+        }
+
+        const msg = addedCount > 0
+          ? `${addedCount} yeni hikaye eklendi`
+          : 'Hikayeler güncellendi';
+        showToast(msg, {
+          onClick: () => {
+            statusToast.hidden = true;
+            if (activeStoryId) navigateHome();
+          }
+        });
+      }
+    } catch (_) {
+      // Offline or transient network error — keep showing cached stories silently
+    } finally {
+      syncInFlight = false;
+    }
+  }
+
+  // PWA Service Worker & Install Support
+  function isStandaloneMode() {
+    return (
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true
+    );
+  }
+
+  function setupIosInstallHint() {
+    if (!iosInstallHint || isStandaloneMode()) return;
+    const ua = navigator.userAgent || '';
+    const isIos = /iPhone|iPad|iPod/i.test(ua);
+    const isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua);
+    if (!isIos || !isSafari) return;
+
+    try {
+      if (localStorage.getItem(STORAGE_IOS_HINT) === '1') return;
+    } catch (_) {}
+
+    iosInstallHint.hidden = false;
+    if (dismissIosHintBtn) {
+      dismissIosHintBtn.addEventListener('click', () => {
+        iosInstallHint.hidden = true;
+        try {
+          localStorage.setItem(STORAGE_IOS_HINT, '1');
+        } catch (_) {}
+      });
+    }
+  }
+
+  function setupPwaInstall() {
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      if (installAppBtn && !isStandaloneMode()) {
+        installAppBtn.hidden = false;
+      }
+    });
+
+    if (installAppBtn) {
+      installAppBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        installAppBtn.disabled = true;
+        try {
+          deferredInstallPrompt.prompt();
+          const result = await deferredInstallPrompt.userChoice;
+          if (result && result.outcome === 'accepted') {
+            installAppBtn.hidden = true;
+          }
+        } catch (_) {} finally {
+          deferredInstallPrompt = null;
+          installAppBtn.disabled = false;
+        }
+      });
+    }
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      if (installAppBtn) installAppBtn.hidden = true;
+      if (iosInstallHint) iosInstallHint.hidden = true;
+      showToast('Masal Saati uygulama olarak yüklendi');
+    });
+
+    setupIosInstallHint();
+  }
+
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    window.addEventListener('load', () => {
+      navigator.serviceWorker
+        .register('./sw.js', { updateViaCache: 'none' })
+        .then((reg) => {
+          swRegistration = reg;
+        })
+        .catch(() => {});
+    });
+  }
+
   // Event listeners
   themeButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -330,15 +491,32 @@
 
   window.addEventListener('hashchange', handleRoute);
   window.addEventListener('scroll', updateReadingProgress, { passive: true });
+  window.addEventListener('online', () => syncStoriesFromNetwork(true));
+  window.addEventListener('pageshow', () => syncStoriesFromNetwork(false));
+  window.addEventListener('focus', () => syncStoriesFromNetwork(false));
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && activeStoryId) {
-      requestWakeLock();
+    if (document.visibilityState === 'visible') {
+      if (activeStoryId) requestWakeLock();
+      syncStoriesFromNetwork(false);
+      if (swRegistration) {
+        swRegistration.update().catch(() => {});
+      }
     }
   });
+
+  // Periodic background refresh while open
+  setInterval(() => {
+    if (document.visibilityState === 'visible') {
+      syncStoriesFromNetwork(false);
+    }
+  }, 5 * 60 * 1000);
 
   // Init
   applyTheme(currentTheme);
   applyFontStep(fontStep);
   renderStoryList();
   handleRoute();
+  setupPwaInstall();
+  registerServiceWorker();
+  setTimeout(() => syncStoriesFromNetwork(true), 1200);
 })();

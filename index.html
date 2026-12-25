@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#F8F4EC" id="themeColorMeta" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Masal Saati" />
@@ -11,7 +12,8 @@
   <title>Masal Saati</title>
 
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="manifest" href="manifest.json" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,19 +40,35 @@
         </div>
       </div>
 
-      <div class="theme-switcher" role="group" aria-label="Okuma teması">
-        <button type="button" class="theme-btn" data-set-theme="cream" aria-pressed="true">
-          <span class="theme-dot theme-dot--cream" aria-hidden="true"></span>
-          Krem
+      <div class="header-toolbar">
+        <div class="theme-switcher" role="group" aria-label="Okuma teması">
+          <button type="button" class="theme-btn" data-set-theme="cream" aria-pressed="true">
+            <span class="theme-dot theme-dot--cream" aria-hidden="true"></span>
+            Krem
+          </button>
+          <button type="button" class="theme-btn" data-set-theme="sepia" aria-pressed="false">
+            <span class="theme-dot theme-dot--sepia" aria-hidden="true"></span>
+            Sepya
+          </button>
+          <button type="button" class="theme-btn" data-set-theme="night" aria-pressed="false">
+            <span class="theme-dot theme-dot--night" aria-hidden="true"></span>
+            Gece
+          </button>
+        </div>
+
+        <button type="button" id="installAppBtn" class="install-btn" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12" />
+            <path d="M7 10l5 5 5-5" />
+            <path d="M5 20h14" />
+          </svg>
+          <span>Uygulamayı Yükle</span>
         </button>
-        <button type="button" class="theme-btn" data-set-theme="sepia" aria-pressed="false">
-          <span class="theme-dot theme-dot--sepia" aria-hidden="true"></span>
-          Sepya
-        </button>
-        <button type="button" class="theme-btn" data-set-theme="night" aria-pressed="false">
-          <span class="theme-dot theme-dot--night" aria-hidden="true"></span>
-          Gece
-        </button>
+      </div>
+
+      <div id="iosInstallHint" class="ios-install-hint" hidden>
+        <span>Uygulama olarak yüklemek için Safari'de <strong>Paylaş</strong> → <strong>Ana Ekrana Ekle</strong>'ye dokunun.</span>
+        <button type="button" id="dismissIosHintBtn" class="ios-hint-close" aria-label="Bilgiyi kapat">×</button>
       </div>
     </header>
 
@@ -102,6 +120,8 @@
       </nav>
     </main>
   </div>
+
+  <div id="statusToast" class="status-toast" role="status" aria-live="polite" hidden></div>
 
   <script src="stories.js"></script>
   <script src="app.js"></script>
