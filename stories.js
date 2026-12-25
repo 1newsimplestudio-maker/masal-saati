@@ -1,5 +1,44 @@
 const STORIES = [
   {
+    id: 'minik-kaplumbaga-tontonun-yaprak-kaydiragi',
+    title: "Minik Kaplumbağa Tonton'un Yaprak Kaydırağı",
+    category: 'Doğa ve Keşif',
+    duration: '3 dk okuma',
+    icon: 'rain',
+    excerpt: 'Sabahın ilk serinliği ormanı sarmış, minicik çiy damlaları yaprakların ucunda parlamaya başlamış...',
+    tip: 'Sesleri yumuşak ama belirgin bir ritimle çıkarın; bebeğinizin gülümsediği dokunuşları ve "Ceee-e!" oyununu bir kez daha tekrarlayabilirsiniz.',
+    paragraphs: [
+      [
+        'Sabahın ilk serinliği ormanı sarmış, minicik çiy damlaları yaprakların ucunda parlamaya başlamış. Havadan tek tük damlalar süzülmüş: Şıp... şıp... pıt! (Parmak uçlarınızla bebeğinizin kollarına hafifçe dokunun)',
+        'Yosunlu bir taşın yanında yuvarlak, kahverengi bir kabuk duruyormuş. İçeride kim varmış acaba?'
+      ],
+      [
+        'Kabuğun üstüne minik bir rüzgar dokunmuş: Tık, tık, tık! Kimse var mı orada? (Bebeğinizin avuç içine parmağınızla üç kez hafifçe tıklayın)',
+        'Kabuk biraz kıpırdamış, sonra yeşil bir baş yavaşça dışarı uzanmış: Ceee-e! Bu, Minik Kaplumbağa Tontonmuş! (Ellerinizle yüzünüzü kapatıp açarak ceee oyunu yapın)'
+      ],
+      [
+        'Tonton kabuğundan bacaklarını çıkarmış ve ağır ağır yürümeye başlamış: Düm, düm, düm... Yavaş, yavaş, yavaaaş... (Bebeğinizin ayak bileklerinden dizlerine doğru yavaş ritimle dokunun)',
+        'Gide gide kocaman, kaygan bir nilüfer yaprağının tepesine çıkmış. Üstü ıslak ve pürüzsüzmüş!'
+      ],
+      [
+        'Tonton derin bir nefes almış, ayaklarını toplamış ve yapraktan aşağı kayıvermiş: Fışşşşş... Vıııııj... Hoppala! (Elinizi bebeğinizin omzundan eline doğru yumuşakça kaydırın)',
+        'Yumuşak çimenlerin üstüne inip kıkırdamış: Hıhıhı, çok eğlenceliii!'
+      ],
+      [
+        'Tam o sırada yanına minik, kıvrımlı kabuğuyla Salyangoz Lıpır gelmiş. Lıpır nasıl ilerliyormuş? Lıp, lıp, lıııp... Sürün, sürün, süzüüül... (İki parmağınızı bebeğinizin göbeğinde yavaşça gezdirin)',
+        '"Günaydın Tonton! Yukarıdaki ağaçta kim var, duydun mu?" demiş Lıpır.'
+      ],
+      [
+        'İkisi birden kulaklarını kabartmış. Yüksekteki çınar dalından ritmik bir ses geliyormuş: Tak, tak, tak! Tak, tak, tak! (Bebeğinizin sırtına veya göğsüne çok nazik bir ritimle pıt pıt yapın)',
+        'Ağaçkakan Takatak ağacın gövdesine minik bir merhaba şarkısı çalıyormuş: Tıkır, tıkır, tak!'
+      ],
+      [
+        'Derken bulutların arasından sıcacık güneş başını uzatmış, yaprakların üstündeki tüm damlaları kurutmuş: Püffff... Sımsıcacık! (Bebeğinizin yanağına veya karnına hafifçe ılık bir nefes üfleyin)',
+        'Tonton da Lıpır da sıcacık güneşin altında esneyip dinlenmişler: Aaaah... Şşşşş... Her yer huzurlu, her yer yumuşacık. (Bebeğinizin ellerini avucunuza alıp sevgiyle öpün)'
+      ]
+    ]
+  },
+  {
     id: 'pofuduk-bulut-ve-sari-ay',
     title: 'Pofuduk Bulut ve Sarı Ay',
     category: 'Uyku Öncesi Sakinleştirici',
