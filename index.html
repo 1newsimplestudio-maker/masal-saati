@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="cream">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F8F4EC" id="themeColorMeta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Masal Saati" />
+  <meta name="description" content="Oğlumla gözü yormayan, sakin çocuk hikayeleri okuma alanı." />
+  <title>Masal Saati</title>
+
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Nunito:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HOME VIEW -->
+  <div id="homeView" class="view">
+    <header class="home-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23.5 18.8A9.5 9.5 0 0 1 11.2 6.5a9.5 9.5 0 1 0 12.3 12.3Z" />
+            <circle cx="23" cy="9" r="1" fill="currentColor" stroke="none" />
+            <circle cx="26.5" cy="12.5" r="0.75" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Masal Saati</h1>
+          <p class="brand-subtitle">Sakin ve gözü yormayan okuma anları</p>
+        </div>
+      </div>
+
+      <div class="theme-switcher" role="group" aria-label="Okuma teması">
+        <button type="button" class="theme-btn" data-set-theme="cream" aria-pressed="true">
+          <span class="theme-dot theme-dot--cream" aria-hidden="true"></span>
+          Krem
+        </button>
+        <button type="button" class="theme-btn" data-set-theme="sepia" aria-pressed="false">
+          <span class="theme-dot theme-dot--sepia" aria-hidden="true"></span>
+          Sepya
+        </button>
+        <button type="button" class="theme-btn" data-set-theme="night" aria-pressed="false">
+          <span class="theme-dot theme-dot--night" aria-hidden="true"></span>
+          Gece
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="story-list" id="storyList" aria-label="Hikayeler">
+        <!-- Stories rendered by app.js -->
+      </section>
+    </main>
+
+    <footer class="home-footer">
+      <p>İyi okumalar ve tatlı uykular</p>
+    </footer>
+  </div>
+
+  <!-- READER VIEW -->
+  <div id="readerView" class="view view--hidden" aria-hidden="true">
+    <header class="reader-topbar">
+      <div class="reader-topbar-inner">
+        <button type="button" id="backBtn" class="icon-text-btn" aria-label="Hikayelere dön">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+          <span>Hikayeler</span>
+        </button>
+
+        <div class="reader-controls">
+          <div class="font-controls" role="group" aria-label="Yazı boyutu">
+            <button type="button" id="fontDecreaseBtn" class="control-btn" aria-label="Yazıyı küçült" title="Yazıyı küçült">A−</button>
+            <button type="button" id="fontIncreaseBtn" class="control-btn" aria-label="Yazıyı büyüt" title="Yazıyı büyüt">A+</button>
+          </div>
+
+          <button type="button" id="readerThemeBtn" class="control-btn control-btn--theme" aria-label="Temayı değiştir" title="Temayı değiştir">
+            <span id="readerThemeLabel">Gece</span>
+          </button>
+        </div>
+      </div>
+      <div class="reading-progress" aria-hidden="true">
+        <div class="reading-progress-bar" id="readingProgressBar"></div>
+      </div>
+    </header>
+
+    <main class="container reader-main">
+      <article id="storyArticle" class="story-article">
+        <!-- Active story content rendered by app.js -->
+      </article>
+
+      <nav class="story-footer-nav" id="storyFooterNav" aria-label="Diğer hikayeler">
+        <!-- Prev/Next rendered by app.js -->
+      </nav>
+    </main>
+  </div>
+
+  <script src="stories.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
