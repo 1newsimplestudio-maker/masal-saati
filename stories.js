@@ -1,5 +1,40 @@
 const STORIES = [
   {
+    id: 'yavru-tilki-tarcinin-kuyruk-battaniyesi',
+    title: "Yavru Tilki Tarçın'ın Kuyruk Battaniyesi",
+    category: 'Uyku Öncesi Sakinleştirici',
+    duration: '2 dk okuma',
+    icon: 'moon',
+    excerpt: 'Gün batarken mor lavanta tepesinin üzerine kadife bir serinlik çökmüş, Yavru Tilki Tarçın yumuşak yuvasının kapısına gelmiş...',
+    tip: 'Okurken sesinizi giderek yavaşlatıp alçaltın; kuyruk sarma ve hafif nefes üfleme anlarında bebeğinizin sakinleşen ritmine eşlik edin.',
+    paragraphs: [
+      [
+        'Gün batarken mor lavanta tepesinin üzerine kadife bir serinlik çökmüş, Yavru Tilki Tarçın yumuşak yuvasının kapısına gelmiş.',
+        'Önce minik beyaz patilerindeki günün tozunu silkelemiş: Pıt, pıt, pıt... Tertemiz! (Bebeğinizin ayak tabanlarına parmak ucunuzla üç kez hafifçe dokunun)'
+      ],
+      [
+        'Tarçın yosunlarla kaplı sıcacık yatağına adım atmış. Yumuşacık, pofuduk turuncu kuyruğunu göbeğinin etrafına dolamış: Sarıııl, sıcacııık... (Elinizi bebeğinizin göbeğinde yavaşça daire çizerek gezdirin)',
+        'Kuyruğu tıpkı tüylü bir battaniye gibiymiş; dokundukça içinin ısındığını hissetmiş.'
+      ],
+      [
+        'Tam o sırada yuvanın hemen dışındaki kuru yaprağın altından minik bir ses duyulmuş: Tık, tık, tık... (Bebeğinizin avuç içine parmağınızla üç kez nazikçe dokunun)',
+        'Gelen, komşusu Minik Kirpi Kestane imiş! Kestane uykulu bir sesle fısıldamış: "İyi geceler Tarçın, ben de yuvama kıvrılıyorum, şşşşş..."'
+      ],
+      [
+        'Lavanta çiçeklerinin arasından ılık, mis kokulu bir akşam esintisi süzülmüş: Fışşş... Huuuuu... (Bebeğinizin yanağına veya alnına çok hafif, ılık bir nefes üfleyin)',
+        "Esinti Tarçın'ın üçgen kulaklarını ve minicik burnunu nazikçe okşamış: Kıpır, kıpır... (Parmağınızla bebeğinizin kulak memesine ve burnuna yumuşacık dokunun)"
+      ],
+      [
+        'Gökyüzünde gece mavisi bir örtü açılmış, uzaktan yumuşak bir melodi yayılmış: Ninniii... Ninniii... Yavaş, yavaş, yavaaaş... (Bebeğinizi kucağınızda ya da kollarınızda çok hafifçe sağa sola sallayın)',
+        'Tarçın kocaman ama sessizce esnemiş: Aaaaaah... Tüylü kuyruğunu burnunun ucuna kadar çekmiş.'
+      ],
+      [
+        'Yuva artık tamamen sessizmiş; dışarıda lavantalar bile uyuyormuş: Şşşşş... Şşşşş...',
+        "Tarçın'ın göz kapakları tatlı tatlı kapanmış, mışıl mışıl, pışşş, pışşş diye derin bir uykuya dalmış. (Bebeğinizin başını şefkatle okşayıp sevgiyle sarılın)"
+      ]
+    ]
+  },
+  {
     id: 'minik-ordek-paytakin-sabah-uyanisi',
     title: "Minik Ördek Paytak'ın Sabah Uyanışı",
     category: 'Sabah Uyanış Masalı',
