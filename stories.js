@@ -1,5 +1,40 @@
 const STORIES = [
   {
+    id: 'minik-ordek-paytakin-sabah-uyanisi',
+    title: "Minik Ördek Paytak'ın Sabah Uyanışı",
+    category: 'Sabah Uyanış Masalı',
+    duration: '2 dk okuma',
+    icon: 'rain',
+    excerpt: 'Sabahın yumuşak pembesi gökyüzünü boyamış, gölün üzerindeki incecik bulut tatlı tatlı esnemiş...',
+    tip: 'Sabah uyanışında bebeğinizle göz teması kurarak sesleri neşeli ve yumuşak tonlamalarla çıkarın; gerinme ve dokunma anlarında acele etmeyin.',
+    paragraphs: [
+      [
+        'Sabahın yumuşak pembesi gökyüzünü boyamış, gölün üzerindeki incecik bulut tatlı tatlı esnemiş. Aşağıdaki sazlıklara üç minicik çiy damlası göndermiş: Şıp... şıp... şıp! (Parmak uçlarınızla bebeğinizin alnına ve yanaklarına üç hafif dokunuş yapın)',
+        'Sazlıkların arasındaki yumuşacık yuvada sarı tüylü Minik Ördek Paytak gözlerini aralamış: Kırp, kırp, kırp...'
+      ],
+      [
+        'Paytak kanatlarını iki yana açıp kocaman gerinmiş: Uzaaa, topla... Uzaaa, topla... (Bebeğinizin kollarını nazikçe iki yana açıp göğsünde buluşturun)',
+        'Minik turuncu ayaklarını havaya kaldırıp keyifle sallamış: Pıtı, pıtı, pıtı! Günaydın güzel sabah! (Bebeğinizin bacaklarına hafifçe bisiklet hareketi yaptırın)'
+      ],
+      [
+        'Paytak yuvadan çıkmış, paytak paytak yürüyerek gölün kenarına gelmiş: Pat, pat, pat... Gölün suyu nasıl da serin ve parlakmış!',
+        'Minik perdeli ayaklarını suya daldırıp yüzmeye başlamış: Şap, şup... Şap, şup... Vak, vak, vaaak! (Bebeğinizin ayak tabanlarına ritmik ve yumuşak dokunuşlar yapın)'
+      ],
+      [
+        'Kıyıdaki taze yoncaların arasından bembeyaz kıvırcık tüylü Kuzucuk Yumak başını uzatmış. Paytak seslenmiş: "Günaydııın Yumak!"',
+        'Yumak kulaklarını sallayıp yumuşacık bir sesle karşılık vermiş: Meee, meee... Tap, tap, tap! (Bebeğinizin omuzlarına ve kollarına yumuşacık pıt pıt dokunun)'
+      ],
+      [
+        'Gölün üzerinden taze, çiçek kokulu bir sabah rüzgarı geçmiş: Fışşş... Huuuuu... (Bebeğinizin karnına veya yüzüne çok hafif, ılık bir nefes üfleyin)',
+        'Rüzgar suda minicik halkalar çizmiş, Paytak da o halkaların üstünde mutlu mutlu süzülmüş: Şır, şır, şııır... Süzüüül, dön! (Elinizi bebeğinizin göbeğinde yavaşça daire çizerek gezdirin)'
+      ],
+      [
+        'Derken tepelerin ardından sıcacık sarı güneş gülümseyerek yükselmiş, bütün gölü altın rengine boyamış: Pırıl, pırıl, pırıııl!',
+        'Paytak kanatlarını çırpıp neşeyle gülmüş: Pır, pır, vak! Yeni bir gün başlamış, dünya sıcacık ve sevgi doluymuş. (Bebeğinizi kucağınıza alıp sımsıcak sarılın ve yanağından öpün)'
+      ]
+    ]
+  },
+  {
     id: 'yavru-ayi-bademin-ninni-salincagi',
     title: "Yavru Ayı Badem'in Ninni Salıncağı",
     category: 'Ritimli Masal',
