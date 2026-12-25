@@ -35,6 +35,14 @@
       <path d="M17.5 13C20.5 7.5 25 9.5 22.5 14"/>
       <path d="M23.5 18.5h2"/>
       <circle cx="10.8" cy="17.6" r="0.7" fill="currentColor" stroke="none"/>
+    </svg>`,
+    rabbit: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12.5 14.5C11 10 11 5.5 13 5.5s2.5 4.2 2.2 8.5"/>
+      <path d="M19.5 14.5C21 10 21 5.5 19 5.5s-2.5 4.2-2.2 8.5"/>
+      <circle cx="16" cy="20" r="6.5"/>
+      <circle cx="13.6" cy="19" r="0.75" fill="currentColor" stroke="none"/>
+      <circle cx="18.4" cy="19" r="0.75" fill="currentColor" stroke="none"/>
+      <path d="M15.2 21.3l.8.7.8-.7"/>
     </svg>`
   };
 

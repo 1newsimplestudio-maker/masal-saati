@@ -98,5 +98,88 @@ const STORIES = [
         'Bahçedeki herkes uyanmış, rüzgar yaprakları hışır, hışır sallamış, Tombul Arı da en güzel çiçeğin üstüne konup ham, ham, ham diye tatlı polenini yemiş.'
       ]
     ]
+  },
+  {
+    id: 'minik-tavsan-pofudukun-uzun-orman-gezisi',
+    title: "Minik Tavşan Pofuduk'un Uzun Orman Gezisi",
+    category: 'Ritimli Uzun Masal',
+    duration: '5 dk okuma',
+    icon: 'rabbit',
+    excerpt: 'Bir varmış, bir yokmuş... Yemyeşil, yumuşacık çimenlerin arasında, pamuk gibi bembeyaz tüyleri olan Minik Tavşan Pofuduk yaşarmış...',
+    tip: 'Bu hikaye tekrarlayan nakaratıyla bebeğinizin ritim duygusunu yakalaması için tasarlandı. Uzun yapısını tek seferde okuyabileceğiniz gibi, bebeğinizin dikkati dağılırsa herhangi bir hayvan dostu bölümünde mola vererek de tamamlayabilirsiniz.',
+    paragraphs: [
+      [
+        'Bir varmış, bir yokmuş... Yemyeşil, yumuşacık çimenlerin arasında, pamuk gibi bembeyaz tüyleri olan Minik Tavşan Pofuduk yaşarmış.'
+      ],
+      [
+        'Sabah güneşi yuvasının penceresinden içeri süzülmüş: Pırıl, pırıl, pırıııl!',
+        'Pofuduk gözlerini kırpıştırmış: Kırp, kırp, kırp!',
+        'Uzun kulaklarını havaya dikmiş, bir sağa sallamış, bir sola sallamış: Sal-la, sal-la! (Ellerinizi başınızın iki yanına koyup kulak gibi sallayın)',
+        'Pembe, minicik burnunu havaya kaldırıp sabahın taze kokusunu içine çekmiş: Fıııt, fıııt, fıııt... Ohhh!'
+      ],
+      [
+        'Pofuduk gerinmiş, patilerini uzatmış ve dışarıya çıkmaya karar vermiş. Başlamış çimenlerin üzerinde neşeyle yürümeye:',
+        'Pıtı, pıtı, pıtı... Zıp, zıp, zıııp! (Parmaklarınızı bebeğinizin bacaklarından yukarı doğru yürütün ve "zıııp" derken ellerinizi havaya kaldırın)'
+      ],
+      [
+        'Pofuduk gide gide, şırıl şırıl akan parlak bir derenin kenarına gelmiş. Dere nasıl akıyormuş?',
+        'Şırıl, şırıl, şırıııl... Şıpır, şıpır, şıpııır...',
+        'Suyun içinden gümüş renkli, minicik bir balık başını çıkarmış: Cumburlooop!',
+        'Balık ağzını açıp kapatmış: Bloop, bloop, bloop!',
+        '"Günaydııın Pofuduk, nereye böyle?" diye sormuş.',
+        'Pofuduk uzun kulaklarını sallamış, minik burnunu oynatmış: Fıııt, fıııt!',
+        '"Ormanı geziyoruuuum, güle güle minik balık!" demiş. Balık kuyruğunu suya vurmuş: Şlaaap, şıp! ve suyun altına dalmış.'
+      ],
+      [
+        'Minik Tavşan Pofuduk yeniden yola koyulmuş:',
+        'Pıtı, pıtı, pıtı... Zıp, zıp, zıııp! (Parmaklarınızı bu kez bebeğinizin kollarında gezdirin)'
+      ],
+      [
+        'Gide gide, kocaman gövdeli, yaprakları rüzgarla dans eden yaşlı bir meşe ağacının altına varmış. Ağacın yaprakları birbirine fısıldıyormuş:',
+        'Hışır, hışır, hışııır... Fışşş, fışşş, fışşş...',
+        'Yukarıdan bir ses gelmiş: Tıkır, tıkır, tıkır!',
+        'Pofuduk başını yukarı kaldırmış, baksa ne görsün? Kocaman kuyruklu, kızıl renkli, çok sevimli bir sincap! Sincap elindeki palamudu neşeyle kemiriyormuş:',
+        'Kıtır, kıtır, kıtır... Ham, ham, ham! (Bebeğinizin yanaklarına hafifçe dokunup ağız şapırdatma sesi çıkarın)',
+        'Sincap daldan dala atlamış: Hooop, daldan dala! Hooop, sağdan sola!',
+        '"Merhaba Pofuduk, ne güzel bir gün!" demiş.',
+        'Pofuduk da olduğu yerde sevinçle zıplamış, patilerini yere vurmuş: Pat, pat, pat! Sonra sincaba el sallayıp yürüyüşüne devam etmiş.'
+      ],
+      [
+        'Minik Tavşan Pofuduk yeniden yola koyulmuş:',
+        'Pıtı, pıtı, pıtı... Zıp, zıp, zıııp!'
+      ],
+      [
+        'Gide gide, rengarenk çiçeklerle dolu geniş bir çayıra ulaşmış. Kırmızı gelincikler, sarı papatyalar, mor menekşeler güneşe karşı gülümsüyormuş. Çiçeklerin üzerinde mavi ve turuncu kanatlı kelebekler uçuşuyormuş:',
+        'Pır, pır, pııır... Süzüüül, kon! Pır, pır, pııır... Süzüüül, kon! (Elinizi kelebek gibi uçurup bebeğinizin göbeğine, sonra omuzlarına yavaşça kondurun)',
+        "Mavi kelebek gelmiş, Pofuduk'un tam burnunun ucuna konuvermiş: Tık! (Bebeğinizin burnuna tek parmakla nazikçe dokunun)",
+        "Pofuduk'un burnu gıdıklanmış: Bıdı, bıdı, bıdı... Hap-şuuu!",
+        'Kelebek kahkaha atar gibi havalanmış, çiçeklerin arasına karışmış.'
+      ],
+      [
+        'Öğleden sonra geçmiş, güneş yavaş yavaş tepelerin ardına doğru inmeye başlamış. Gökyüzü tatlı bir turuncuya, sonra yumuşak bir pembeye boyanmış. Ormandaki sesler yavaşlamış, sakinleşmiş... (Bu bölümden itibaren okuma hızınızı düşürün ve ses tonunuzu yumuşatın)'
+      ],
+      [
+        'Rüzgar artık daha hafif esiyormuş: Fuuuu... Fuuuu...',
+        'Uzaklardaki ağaçtan bilge baykuşun yumuşacık, derin sesi duyulmuş: Huuuu... Huuuu... Akşam oluyoooor, huuuu...'
+      ],
+      [
+        'Pofuduk karnının biraz acıktığını, minik patilerinin de tatlı tatlı yorulduğunu hissetmiş. Dönmüş evinin yoluna; ama bu sefer daha yavaş, daha sakin adımlarla:',
+        'Pıt... Pıt... Pıt... Yavaşça zıııp... Pıt... Pıt... Pıt...'
+      ],
+      [
+        "Sonunda sıcacık, yosun kokulu yuvasına varmış. Anne Tavşan onu kapıda kocaman bir gülümsemeyle karşılamış, Pofuduk'u göğsüne bastırıp sarmalamış: Sımsıcak, yumuşacııık... (Bebeğinizi kucağınıza alıp hafifçe sarılın veya ellerini avucunuzun içine alın)"
+      ],
+      [
+        'Pofuduk yumuşak yatağına kıvrılmış. Kocaman bir esneme gelmiş: Aaaaaah, uykum geldiiii...',
+        'Önce uzun kulakları dinlenmiş...',
+        'Sonra pembe burnu dinlenmiş...',
+        'Sonra pıtı pıtı koşan minik ayakları dinlenmiş...'
+      ],
+      [
+        'Dışarıda cırcır böcekleri gece şarkısını söylemeye başlamış: Cırrr... Cırrr... Cırrr...',
+        'Anne Tavşan yavaşça fısıldamış: Şşşşş... Pışşş, pışşş, pışşş...',
+        'Minik Tavşan Pofuduk gözlerini kapatmış ve mışıl mışıl, tatlı bir uykuya dalmış.'
+      ]
+    ]
   }
 ];
