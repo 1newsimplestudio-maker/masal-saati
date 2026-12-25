@@ -1,5 +1,40 @@
 const STORIES = [
   {
+    id: 'yavru-fok-kopukun-dalga-oyunu',
+    title: "Yavru Fok Köpük'ün Dalga Oyunu",
+    category: 'Oyun ve Dokunma Zamanı',
+    duration: '2 dk okuma',
+    icon: 'rain',
+    excerpt: 'Masmavi, ılık bir koyun kenarında bembeyaz tüylü Yavru Fok Köpük, güneşle ısınmış düz bir taşın üstünde neşeyle gerinmiş...',
+    tip: 'Oyun ve dokunma anlarında bebeğinizin tepkilerini izleyin; hoşlandığı sesleri ve gıdıklama oyunlarını gülümseyerek bir kez daha tekrar edebilirsiniz.',
+    paragraphs: [
+      [
+        'Masmavi, ılık bir koyun kenarında bembeyaz tüylü Yavru Fok Köpük, güneşle ısınmış düz bir taşın üstünde neşeyle gerinmiş.',
+        'Minik bıyıklarını kıpırdatmış, yüzgeçlerini birbirine vurarak kendi kendine alkış tutmuş: Şap, şap, şap! (Bebeğinizin minik ellerini tutarak alkış yapar gibi nazikçe birbirine yaklaştırın)'
+      ],
+      [
+        'Köpük merakla taşın ucuna yaklaşmış, aşağıda parıldayan berrak sulara bakmış. Tam o sırada minik bir dalga taşa yumuşacık dokunmuş: Fışşş... Şıp! (Elinizi bebeğinizin ayaklarından karnına doğru dalga gibi yumuşakça kaydırın)',
+        'Köpük de taşından suya doğru usulca kayıvermiş: Vıııııj... Cup, şıp! Su ne kadar da ılık ve yumuşakmış!'
+      ],
+      [
+        'Yavru Fok suyun içinde yuvarlak baloncuklar çıkarmaya başlamış: Fokur, fokur, fokuuur! (Bebeğinizin yanaklarına parmak ucunuzla üç kez hafifçe dokunun)',
+        "Baloncukların arasından turuncu bir Deniz Yıldızı Mercan gülümseyerek el sallamış. Köpük, Mercan'ın etrafında neşeyle dönmüş: Dööön, dööön, dööön... (Elinizi bebeğinizin göbeğinde yavaşça daire çizerek gezdirin)"
+      ],
+      [
+        'Biraz ileride kocaman, sedefli bir midye duruyormuş. Köpük yüzgeciyle midyenin kapısını çalmış: Tık, tık, tık! Kim var orada? (Bebeğinizin avuç içine parmağınızla üç kez nazikçe vurun)',
+        'Midyenin arkasından minicik, benekli bir Yengeç Tıpır başını uzatmış: Ceee-e! Günaydııın Köpük! (Ellerinizle yüzünüzü kapatıp açarak bebeğinize ceee oyunu yapın)'
+      ],
+      [
+        'Yengeç Tıpır kuma doğru yan yan yürümeye başlamış: Tıpı, tıpı, tıpı... Gıdı, gıdı, gıdı! (İki parmağınızı bebeğinizin kolundan omzuna doğru minik adımlarla yürütün)',
+        'Yavru Fok Köpük gülmüş, sırtüstü suya uzanıp yüzgeçlerini havada sallamış: Pıtı, pıtı, pıtı! Sular etrafında hışırdamış: Şır, şır, şııır... (Bebeğinizin bacaklarına hafifçe bisiklet hareketi yaptırın)'
+      ],
+      [
+        'Sonunda güneş koyun üzerine tatlı bir sıcaklık yaymış. Köpük tekrar ılık taşına çıkıp minik burnunu havaya kaldırmış: Püffff... Mis gibiii! (Bebeğinizin yanağına çok hafif, ılık bir nefes üfleyin)',
+        'Küçük yüzgeçlerini göğsünde toplamış, deniz kokulu esintiyi dinleyerek huzurla gülümsemiş: Şşşşş... Ne güzel bir oyun günüydü! (Bebeğinize sımsıcak sarılıp saçlarını okşayın)'
+      ]
+    ]
+  },
+  {
     id: 'yavru-tilki-tarcinin-kuyruk-battaniyesi',
     title: "Yavru Tilki Tarçın'ın Kuyruk Battaniyesi",
     category: 'Uyku Öncesi Sakinleştirici',
