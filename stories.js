@@ -1,5 +1,40 @@
 const STORIES = [
   {
+    id: 'yavru-ayi-bademin-ninni-salincagi',
+    title: "Yavru Ayı Badem'in Ninni Salıncağı",
+    category: 'Ritimli Masal',
+    duration: '2 dk okuma',
+    icon: 'moon',
+    excerpt: 'Çam ağaçlarının arasındaki yumuşak yosunların üzerinde, bal rengi tüyleriyle Yavru Ayı Badem gerinmiş...',
+    tip: 'Hikayeyi okurken bebeğinizi kucağınızda hafifçe sağa sola sallayarak salıncak ritmini hissettirebilirsiniz.',
+    paragraphs: [
+      [
+        'Çam ağaçlarının arasındaki yumuşak yosunların üzerinde, bal rengi tüyleriyle Yavru Ayı Badem gerinmiş. Gün boyunca oyun oynamış, minik patileri tatlı tatlı yorulmuş.',
+        'Badem iki çam dalının arasına asılı, içi kuru yaprak ve yumuşak yosun dolu salıncağına tırmanmış: Puf, puf, hop! (Bebeğinizin avuç içlerini yavaşça okşayın)'
+      ],
+      [
+        "Salıncak Badem'in ağırlığıyla usulca sallanmaya başlamış: Sal-lan, sal-lan... Sağa doğru, sola doğru... (Bebeğinizi kucağınızda ya da ellerinizle hafifçe sağa sola sallayın)",
+        'İpler tatlı bir ritimle ses vermiş: Gıccc, gıccc... Yavaş, yavaş, yavaaaş...'
+      ],
+      [
+        'Salıncağın hemen yanındaki Gümüş Çan Çiçeği de bu ritme katılmış. Rüzgar dokundukça minik çanlar şarkı söylemiş: Çın, çın, çın... Tın, tın, tııın... (Bebeğinizin ayak tabanlarına parmak ucunuzla nazikçe üç kez dokunun)',
+        'Badem kulaklarını kıpırdatmış, bu yumuşak melodiyi dinleyip gülümsemiş.'
+      ],
+      [
+        'Derken çam dallarının arasından Ateş Böceği Işıltı süzülmüş. Minik fenerini yakıp söndürerek salıncağın etrafında dönmüş: Yan, sön... Yan, sön... (Ellerinizi bebeğinizin görüş alanında yavaşça açıp kapayın)',
+        'Işıltı fısıldamış: "İyi akşamlar Badem, yumuşacık dinlen..."'
+      ],
+      [
+        'Vadiden ılık, çam kokulu bir akşam esintisi geçmiş: Huuuuu... Fışşşş... (Bebeğinizin alnına veya yanağına çok hafif ılık bir nefes üfleyin)',
+        "Esinti Badem'in yuvarlak kulaklarını, tombul yanaklarını ve minicik burnunu okşamış: Fıt, fıt, fıııt... (Parmağınızla bebeğinizin yanağına ve burnuna hafifçe dokunun)"
+      ],
+      [
+        'Gökyüzünde incecik bir hilal belirmiş, gümüş ışığını bir yorgan gibi salıncağın üzerine sermiş. Badem kocaman esnemiş: Aaaaaah... Mırrrr, mırrrr...',
+        'Salıncak son kez usulca sallanmış: Şşşşş... Şşşşş... Bal rengi Yavru Ayı Badem huzurla uykuya dalmış. (Bebeğinize şefkatle sarılıp başını okşayın)'
+      ]
+    ]
+  },
+  {
     id: 'minik-kaplumbaga-tontonun-yaprak-kaydiragi',
     title: "Minik Kaplumbağa Tonton'un Yaprak Kaydırağı",
     category: 'Doğa ve Keşif',
